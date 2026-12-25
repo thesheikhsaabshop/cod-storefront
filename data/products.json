@@ -1,1 +1,12 @@
-
+[
+  {
+    "id": "cable-3in1-braided",
+    "title": "3-In-1 Smart Charging Cable",
+    "sku": "TS-CBL-3IN1",
+    "price_pkr": 699,
+    "images": [
+      "https://res.cloudinary.com/cjtcxzix/image/upload/f_auto,q_auto/Premium_3-in-1_Fast_Charging_Cable"
+    ],
+    "specs": "Type-C, Lightning, and Micro-USB fast charging cable"
+  }
+]
