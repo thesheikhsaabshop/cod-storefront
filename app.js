@@ -161,3 +161,64 @@ formEl.addEventListener("submit", async (e) => {
 loadProducts().catch(() => {
   catalogEl.innerHTML = `<p class="card">Failed to load products.</p>`;
 });
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") {
+    return {
+      statusCode: 405,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Method not allowed" }),
+    };
+  }
+
+  let order;
+  try {
+    order = JSON.parse(event.body || "{}");
+  } catch {
+    return {
+      statusCode: 400,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Invalid JSON payload" }),
+    };
+  }
+
+  const phone = String(order.phone || "").replace(/\D/g, "");
+  if (!order.customer_name || !/^03\d{9}$/.test(phone) || !order.address || !order.city) {
+    return {
+      statusCode: 400,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ error: "Missing or invalid customer details" }),
+    };
+  }
+
+  const qty = Math.max(1, Number(order.qty) || 1);
+  const unitPrice = Number(order.unit_price_pkr) || 699;
+  const shipping = 0; // Free delivery active
+  const totalPkr = unitPrice * qty + shipping;
+  const orderId = `TS-${Date.now().toString().slice(-6)}`;
+
+  // Optional: forward order to a Google Sheets webhook set in Netlify Environment Variables
+  const webhookUrl = process.env.ORDER_WEBHOOK_URL;
+  if (webhookUrl) {
+    try {
+      await fetch(webhookUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...order, phone, shipping_pkr: shipping, total_pkr: totalPkr, order_id: orderId }),
+      });
+    } catch (err) {
+      console.error("Webhook forward failed:", err);
+    }
+  }
+
+  return {
+    statusCode: 200,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ok: true,
+      order_id: orderId,
+      total_pkr: totalPkr,
+      status: "PENDING_COD",
+    }),
+  };
+};
