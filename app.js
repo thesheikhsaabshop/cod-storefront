@@ -1,7 +1,9 @@
-const SHIPPING_BY_CITY = {
+const ORIGINAL_SHIPPING_BY_CITY = {
   Lahore: 150,
   Default: 250,
 };
+
+const FREE_DELIVERY = true;
 
 let products = [];
 let selectedProduct = null;
@@ -10,6 +12,7 @@ const catalogEl = document.getElementById("catalog");
 const checkoutCard = document.getElementById("checkout-card");
 const summaryEl = document.getElementById("selected-summary");
 const formEl = document.getElementById("cod-form");
+const phoneEl = document.getElementById("phone-input");
 const cityEl = document.getElementById("city-select");
 const qtyEl = document.getElementById("qty-input");
 const statusEl = document.getElementById("order-status");
@@ -19,16 +22,33 @@ function formatPKR(amount) {
   return `Rs. ${Number(amount).toLocaleString("en-PK")}`;
 }
 
+function sanitizePhone(value) {
+  return String(value || "").replace(/\D/g, "").slice(0, 11);
+}
+
 function updateTotals() {
   if (!selectedProduct) return;
   const qty = Math.max(1, Number(qtyEl.value) || 1);
   const city = cityEl.value;
-  const shipping = SHIPPING_BY_CITY[city] ?? SHIPPING_BY_CITY.Default;
+  const originalShipping = ORIGINAL_SHIPPING_BY_CITY[city] ?? ORIGINAL_SHIPPING_BY_CITY.Default;
+  const shipping = FREE_DELIVERY ? 0 : originalShipping;
   const subtotal = selectedProduct.price_pkr * qty;
   const total = subtotal + shipping;
 
+  const strikeEl = document.getElementById("shipping-strike-text");
+  const shippingTextEl = document.getElementById("shipping-text");
+
   document.getElementById("subtotal-text").textContent = formatPKR(subtotal);
-  document.getElementById("shipping-text").textContent = formatPKR(shipping);
+  if (FREE_DELIVERY) {
+    strikeEl.classList.remove("hidden");
+    strikeEl.textContent = formatPKR(originalShipping);
+    shippingTextEl.textContent = "FREE";
+    shippingTextEl.classList.add("free-badge");
+  } else {
+    strikeEl.classList.add("hidden");
+    shippingTextEl.textContent = formatPKR(shipping);
+    shippingTextEl.classList.remove("free-badge");
+  }
   document.getElementById("total-text").textContent = formatPKR(total);
 }
 
@@ -69,6 +89,10 @@ async function loadProducts() {
   }
 }
 
+phoneEl.addEventListener("input", () => {
+  phoneEl.value = sanitizePhone(phoneEl.value);
+});
+
 cityEl.addEventListener("change", updateTotals);
 qtyEl.addEventListener("input", updateTotals);
 
@@ -77,14 +101,18 @@ formEl.addEventListener("submit", async (e) => {
   if (!selectedProduct) return;
 
   const data = Object.fromEntries(new FormData(formEl).entries());
-  const cleanPhone = data.phone.replace(/\s+/g, "");
+  const cleanPhone = sanitizePhone(data.phone);
+  phoneEl.value = cleanPhone;
+
   if (!/^03\d{9}$/.test(cleanPhone)) {
-    statusEl.textContent = "Enter a valid Pakistani mobile number (03XXXXXXXXX).";
+    statusEl.textContent = "Enter a valid 11-digit Pakistani mobile number (03XXXXXXXXX).";
+    phoneEl.focus();
     return;
   }
 
   const qty = Math.max(1, Number(data.qty) || 1);
-  const shipping = SHIPPING_BY_CITY[data.city] ?? SHIPPING_BY_CITY.Default;
+  const originalShipping = ORIGINAL_SHIPPING_BY_CITY[data.city] ?? ORIGINAL_SHIPPING_BY_CITY.Default;
+  const shipping = FREE_DELIVERY ? 0 : originalShipping;
   const payload = {
     payment_method: "COD",
     product_id: selectedProduct.id,
@@ -92,6 +120,7 @@ formEl.addEventListener("submit", async (e) => {
     title: selectedProduct.title,
     unit_price_pkr: selectedProduct.price_pkr,
     qty,
+    original_shipping_pkr: originalShipping,
     shipping_pkr: shipping,
     total_pkr: selectedProduct.price_pkr * qty + shipping,
     customer_name: data.customer_name.trim(),
@@ -109,15 +138,21 @@ formEl.addEventListener("submit", async (e) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    const result = await res.json();
-    if (!res.ok) throw new Error(result.error || "Order failed");
+    const text = await res.text();
+    let result = {};
+    try {
+      result = JSON.parse(text);
+    } catch {
+      result = {};
+    }
+    if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
 
     statusEl.textContent = `Order placed! Reference: ${result.order_id || "PENDING"}`;
     formEl.reset();
     qtyEl.value = 1;
     updateTotals();
   } catch (err) {
-    statusEl.textContent = `Could not submit order (${err.message}). Backend function not wired yet.`;
+    statusEl.textContent = `Could not submit order (${err.message}). Check netlify/functions/create-order.js.`;
   } finally {
     submitBtn.disabled = false;
   }
