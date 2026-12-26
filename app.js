@@ -1,3 +1,7 @@
+const STORE_WA_NUMBER = "923704678308"; // e.g. 923001234567
+const waConfirmBox = document.getElementById("wa-confirm-box");
+const waConfirmBtn = document.getElementById("wa-confirm-btn");
+
 const ORIGINAL_SHIPPING_BY_CITY = {
   Lahore: 150,
   Default: 250,
@@ -177,6 +181,22 @@ formEl?.addEventListener("submit", async (e) => {
     if (!res.ok) throw new Error(result.error || `HTTP ${res.status}`);
 
     statusEl.textContent = `Order placed! Reference: ${result.order_id || "PENDING"}`;
+    const orderId = result.order_id || "PENDING";
+const waMessage = [
+  "Assalam-o-Alaikum! I want to confirm my COD order:",
+  `Order ID: ${orderId}`,
+  `Name: ${payload.customer_name}`,
+  `Phone: ${payload.phone}`,
+  `City: ${payload.city}`,
+  `Address: ${payload.address}`,
+  `Item: ${payload.title} x ${payload.qty}`,
+  `Total Payable (COD): ${formatPKR(payload.total_pkr)}`,
+].join("\n");
+
+if (waConfirmBox && waConfirmBtn) {
+  waConfirmBtn.href = `https://wa.me/${STORE_WA_NUMBER}?text=${encodeURIComponent(waMessage)}`;
+  waConfirmBox.classList.remove("hidden");
+}
     formEl.reset();
     if (phoneSuffixEl) phoneSuffixEl.value = "";
     qtyEl.value = 1;
