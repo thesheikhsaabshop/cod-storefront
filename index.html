@@ -1,1 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>thesheikhsaab — COD Store</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <strong>thesheikhsaab</strong>
+      <span>Cash on Delivery • Pakistan</span>
+    </div>
+  </header>
 
+  <main class="container">
+    <section id="catalog" class="grid" aria-live="polite"></section>
+
+    <section id="checkout-card" class="card hidden">
+      <h2>Cash on Delivery Checkout</h2>
+      <p id="selected-summary" class="muted"></p>
+
+      <form id="cod-form">
+        <label>
+          Full Name
+          <input type="text" name="customer_name" required placeholder="e.g. Ali Raza" />
+        </label>
+
+        <label>
+          Phone / WhatsApp (PK)
+          <input type="tel" name="phone" required placeholder="03XXXXXXXXX" />
+        </label>
+
+        <label>
+          City
+          <select name="city" id="city-select" required>
+            <option value="Lahore">Lahore</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="Rawalpindi">Rawalpindi</option>
+            <option value="Karachi">Karachi</option>
+            <option value="Faisalabad">Faisalabad</option>
+            <option value="Multan">Multan</option>
+            <option value="Other">Other City</option>
+          </select>
+        </label>
+
+        <label>
+          Complete Address & Landmark
+          <textarea name="address" rows="3" required placeholder="House/Street, Sector/Block, nearest landmark"></textarea>
+        </label>
+
+        <label>
+          Quantity
+          <input type="number" name="qty" id="qty-input" min="1" max="20" value="1" required />
+        </label>
+
+        <div class="totals">
+          <div>Subtotal: <strong id="subtotal-text">Rs. 0</strong></div>
+          <div>Delivery (COD): <strong id="shipping-text">Rs. 0</strong></div>
+          <div class="grand">Total Payable: <strong id="total-text">Rs. 0</strong></div>
+        </div>
+
+        <button type="submit" id="submit-btn">Place COD Order</button>
+        <p id="order-status" class="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
