@@ -245,3 +245,11 @@ function getFullPhone() {
 phoneSuffixEl.addEventListener("input", () => {
   phoneSuffixEl.value = sanitizePhoneSuffix(phoneSuffixEl.value);
 });
+
+const cleanPhone = getFullPhone();
+if (!/^03\d{9}$/.test(cleanPhone)) {
+  statusEl.textContent = "Enter the remaining 9 digits (03 is already added).";
+  phoneSuffixEl.focus();
+  return;
+}
+// payload.phone = cleanPhone
