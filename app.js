@@ -222,3 +222,26 @@ exports.handler = async (event) => {
     }),
   };
 };
+
+const phoneSuffixEl = document.getElementById("phone-suffix-input");
+
+function sanitizePhoneSuffix(value) {
+  let digits = String(value || "").replace(/\D/g, "");
+  // If user pastes full 03XXXXXXXXX or 923XXXXXXXXX, trim the prefix automatically
+  if (digits.startsWith("923") && digits.length >= 12) {
+    digits = digits.slice(3);
+  } else if (digits.startsWith("03") && digits.length >= 11) {
+    digits = digits.slice(2);
+  }
+  return digits.slice(0, 9);
+}
+
+function getFullPhone() {
+  const suffix = sanitizePhoneSuffix(phoneSuffixEl.value);
+  phoneSuffixEl.value = suffix;
+  return `03${suffix}`;
+}
+
+phoneSuffixEl.addEventListener("input", () => {
+  phoneSuffixEl.value = sanitizePhoneSuffix(phoneSuffixEl.value);
+});
