@@ -29,7 +29,18 @@
 
         <label>
           Phone / WhatsApp (PK)
-          <input type="tel" name="phone" required placeholder="03XXXXXXXXX" />
+          <input
+            type="tel"
+            name="phone"
+            id="phone-input"
+            inputmode="numeric"
+            maxlength="11"
+            pattern="03[0-9]{9}"
+            autocomplete="tel-national"
+            required
+            placeholder="03XXXXXXXXX"
+          />
+          <small class="muted">11 digits starting with 03 (numbers only)</small>
         </label>
 
         <label>
@@ -57,7 +68,11 @@
 
         <div class="totals">
           <div>Subtotal: <strong id="subtotal-text">Rs. 0</strong></div>
-          <div>Delivery (COD): <strong id="shipping-text">Rs. 0</strong></div>
+          <div>
+            Delivery (COD):
+            <del id="shipping-strike-text" class="strike">Rs. 150</del>
+            <strong id="shipping-text" class="free-badge">FREE</strong>
+          </div>
           <div class="grand">Total Payable: <strong id="total-text">Rs. 0</strong></div>
         </div>
 
