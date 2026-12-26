@@ -94,3 +94,14 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
 .grand { font-size: 1.1rem; }
 .hidden { display: none; }
 .status { min-height: 20px; font-size: 0.92rem; }
+
+.strike {
+  color: var(--muted);
+  margin-left: 6px;
+  text-decoration: line-through;
+}
+
+.free-badge {
+  color: var(--accent);
+  margin-left: 6px;
+}
