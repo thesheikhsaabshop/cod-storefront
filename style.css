@@ -131,3 +131,28 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
   border-radius: 0;
   background: transparent;
 }
+
+.wa-box {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #1f6f3f;
+  border-radius: 10px;
+  background: #102016;
+  display: grid;
+  gap: 8px;
+}
+
+.wa-btn {
+  display: inline-block;
+  text-align: center;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: #25d366;
+  color: #07190e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.wa-btn:hover {
+  filter: brightness(1.05);
+}
