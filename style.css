@@ -105,3 +105,29 @@ button:disabled { opacity: 0.6; cursor: not-allowed; }
   color: var(--accent);
   margin-left: 6px;
 }
+
+.phone-box {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #101319;
+  overflow: hidden;
+}
+
+.phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #1d222c;
+  color: var(--muted);
+  font-weight: 700;
+  border-right: 1px solid var(--border);
+  user-select: none;
+}
+
+.phone-box input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
