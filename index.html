@@ -28,21 +28,23 @@
         </label>
 
         <label>
-          Phone / WhatsApp (PK)
-          <input
-            type="tel"
-            name="phone"
-            id="phone-input"
-            inputmode="numeric"
-            maxlength="11"
-            pattern="03[0-9]{9}"
-            autocomplete="tel-national"
-            required
-            placeholder="03XXXXXXXXX"
-          />
-          <small class="muted">11 digits starting with 03 (numbers only)</small>
-        </label>
-
+  Phone / WhatsApp (PK)
+  <div class="phone-box">
+    <span class="phone-prefix" aria-hidden="true">03</span>
+    <input
+      type="tel"
+      name="phone_suffix"
+      id="phone-suffix-input"
+      inputmode="numeric"
+      maxlength="9"
+      pattern="[0-9]{9}"
+      autocomplete="tel-national"
+      required
+      placeholder="XXXXXXXXX"
+    />
+  </div>
+  <small class="muted">Enter remaining 9 digits (total 11 digits: 03XXXXXXXXX)</small>
+</label>
         <label>
           City
           <select name="city" id="city-select" required>
