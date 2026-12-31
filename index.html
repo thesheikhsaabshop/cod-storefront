@@ -1,101 +1,645 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>thesheikhsaab — COD Store</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>thesheikhsaab — 3-In-1 Smart Braided Fast Charging Cable</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Editorial & Technical Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,600;1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            syne: ['"Syne"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            'mono-tech': ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            gold: {
+              light: '#f3e5ab',
+              DEFAULT: '#d4af37',
+              dark: '#aa7c11',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html, body {
+      background-color: #000000;
+      color: #f4f4f5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .stage-spotlight {
+      background: #000000;
+    }
+
+    /* Seamless Video Scrubbing Blending */
+    .scrub-video-wrapper {
+      position: relative;
+      background-color: #000000;
+      overflow: hidden;
+    }
+
+    #scrubVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      filter: contrast(1.06) brightness(1.02);
+      background-color: #000000;
+      display: block;
+    }
+
+    .video-vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 52%, #000000 96%);
+    }
+
+    .video-corner-mask {
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 30%;
+      background: radial-gradient(ellipse at top left, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa7c11 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-border-glow {
+      box-shadow: 0 0 28px rgba(212, 175, 55, 0.14), inset 0 0 0 1px rgba(212, 175, 55, 0.28);
+    }
+
+    .side-dot.active .dot-circle {
+      background-color: #d4af37;
+      border-color: #f3e5ab;
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+      transform: scale(1.25);
+    }
+
+    .side-dot.active .dot-label {
+      color: #f3e5ab;
+      opacity: 1;
+    }
+  </style>
 </head>
-<body>
-  <header class="topbar">
-    <div class="container">
-      <strong>thesheikhsaab</strong>
-      <span>Cash on Delivery • Pakistan</span>
+<body class="bg-black text-zinc-100 antialiased selection:bg-[#d4af37]/30 selection:text-[#f3e5ab]">
+
+  <!-- Top Global Scroll Progress Bar -->
+  <div class="fixed top-0 left-0 w-full h-[2px] bg-white/5 z-50 pointer-events-none">
+    <div id="global-progress" class="h-full w-0 bg-gradient-to-r from-[#aa7c11] via-[#d4af37] to-[#f3e5ab]"></div>
+  </div>
+
+  <!-- 1. NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 w-full z-40 bg-black/75 backdrop-blur-md border-b border-[#d4af37]/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full border border-[#d4af37]/50 bg-black flex items-center justify-center overflow-hidden shrink-0">
+          <img
+            src="assets/595742031_122103044811143008_6581677878604292193_n.jpg"
+            alt="thesheikhsaab logo"
+            class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden w-full h-full items-center justify-center font-syne font-bold text-xs text-[#d4af37]">TS</span>
+        </div>
+        <div class="leading-tight">
+          <span class="block font-display font-bold text-sm sm:text-base tracking-tight text-white">thesheikhsaab</span>
+          <span class="block font-syne text-[9px] font-semibold uppercase tracking-[0.28em] text-[#d4af37]">Smart Tech Essentials</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 font-mono-tech text-[11px] uppercase tracking-[0.16em] text-zinc-400">
+        <a href="#scroll-demo" class="hover:text-[#f3e5ab] transition">Demo</a>
+        <a href="#specs" class="hover:text-[#f3e5ab] transition">Specs</a>
+        <a href="#order" class="hover:text-[#f3e5ab] transition">Order COD</a>
+      </nav>
+
+      <a
+        href="#order"
+        class="px-4 py-2 rounded-full bg-gradient-to-r from-[#aa7c11] via-[#d4af37] to-[#f3e5ab] text-black font-display font-bold text-xs sm:text-sm tracking-tight hover:brightness-110 transition shadow-lg shadow-[#d4af37]/20"
+      >
+        Order — Rs. 699
+      </a>
     </div>
   </header>
 
-  <main class="container">
-    <section id="catalog" class="grid" aria-live="polite"></section>
+  <!-- 2. HERO SECTION -->
+  <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden bg-black">
+    <!-- Subtle Gold Ambient Spotlight -->
+    <div class="pointer-events-none absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-[#d4af37]/10 blur-[120px]"></div>
 
-    <section id="checkout-card" class="card hidden">
-      <h2>Cash on Delivery Checkout</h2>
-      <p id="selected-summary" class="muted"></p>
-
-      <form id="cod-form">
-        <label>
-          Full Name
-          <input type="text" name="customer_name" required placeholder="e.g. Ali Raza" />
-        </label>
-
-        <label>
-  Phone / WhatsApp (PK)
-  <div class="phone-box">
-    <span class="phone-prefix" aria-hidden="true">03</span>
-    <input
-      type="tel"
-      name="phone_suffix"
-      id="phone-suffix-input"
-      inputmode="numeric"
-      maxlength="9"
-      pattern="[0-9]{9}"
-      autocomplete="tel-national"
-      required
-      placeholder="XXXXXXXXX"
-    />
-  </div>
-  <small class="muted">Enter remaining 9 digits (total 11 digits: 03XXXXXXXXX)</small>
-</label>
-        <label>
-          City
-          <select name="city" id="city-select" required>
-            <option value="Lahore">Lahore</option>
-            <option value="Islamabad">Islamabad</option>
-            <option value="Rawalpindi">Rawalpindi</option>
-            <option value="Karachi">Karachi</option>
-            <option value="Faisalabad">Faisalabad</option>
-            <option value="Multan">Multan</option>
-            <option value="Other">Other City</option>
-          </select>
-        </label>
-
-        <label>
-          Complete Address & Landmark
-          <textarea name="address" rows="3" required placeholder="House/Street, Sector/Block, nearest landmark"></textarea>
-        </label>
-
-        <label>
-          Quantity
-          <input type="number" name="qty" id="qty-input" min="1" max="20" value="1" required />
-        </label>
-
-        <div class="totals">
-          <div>Subtotal: <strong id="subtotal-text">Rs. 0</strong></div>
-          <div>
-            Delivery (COD):
-            <del id="shipping-strike-text" class="strike">Rs. 150</del>
-            <strong id="shipping-text" class="free-badge">FREE</strong>
-          </div>
-          <div class="grand">Total Payable: <strong id="total-text">Rs. 0</strong></div>
+    <div class="relative z-10 max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3e5ab] font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-[0.18em] mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#d4af37] animate-pulse"></span>
+          Cash on Delivery • All Across Pakistan
         </div>
 
-        <button type="submit" id="submit-btn">Place COD Order</button>
-        <p id="order-status" class="status" role="status"></p>
-        <div id="wa-confirm-box" class="wa-box hidden">
-  <p class="muted">Tap below to confirm your order on WhatsApp:</p>
-  <a
-    id="wa-confirm-btn"
-    class="wa-btn"
-    href="#"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Confirm Order on WhatsApp
-  </a>
-</div>
-      </form>
-    </section>
-  </main>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-[-0.03em] leading-[1.06] text-white mb-5">
+          <span class="font-serif italic font-semibold gold-text">One Cable.</span><br />
+          Three Devices.<br />
+          <span class="font-serif italic font-normal text-zinc-200">Unstoppable</span> Power.
+        </h1>
 
-  <script src="./app.js"></script>
+        <p class="font-serif italic text-base sm:text-lg text-zinc-300/90 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-8">
+          3-In-1 Smart Braided Fast Charging Cable — <span class="text-[#f3e5ab] font-semibold not-italic font-mono-tech text-sm sm:text-base tabular-nums">Rs. 699</span> (Cash on Delivery). Heavy-duty dark braided weave with gunmetal alloy housings for iPhone, Android, and Micro-USB devices.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a
+            href="#order"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-[#aa7c11] via-[#d4af37] to-[#f3e5ab] text-black font-display font-bold text-sm tracking-tight hover:brightness-110 transition shadow-xl shadow-[#d4af37]/20 text-center"
+          >
+            Claim Yours — Rs. 699
+          </a>
+          <a
+            href="#scroll-demo"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-[#d4af37]/35 bg-white/[0.03] hover:bg-[#d4af37]/10 text-[#f3e5ab] font-mono-tech text-xs uppercase tracking-[0.16em] transition text-center"
+          >
+            Scroll Demo ↓
+          </a>
+        </div>
+
+        <div class="mt-8 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 pt-6 border-t border-white/10">
+          <div>
+            <div class="font-mono-tech text-lg sm:text-xl font-semibold text-[#f3e5ab] tabular-nums">1.2m</div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-zinc-500 mt-0.5">Braided Length</div>
+          </div>
+          <div>
+            <div class="font-mono-tech text-lg sm:text-xl font-semibold text-[#f3e5ab] tabular-nums">3-in-1</div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-zinc-500 mt-0.5">C / Micro / iOS</div>
+          </div>
+          <div>
+            <div class="font-mono-tech text-lg sm:text-xl font-semibold text-[#f3e5ab] tabular-nums">COD</div>
+            <div class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-zinc-500 mt-0.5">Pay at Door</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Original Cable Photo Showcase -->
+      <div class="relative flex items-center justify-center">
+        <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden gold-border-glow bg-zinc-950 p-3">
+          <img
+            src="assets/IMG-20261115-WA0007.jpg"
+            alt="Original 3-In-1 Smart Braided Charging Cable"
+            class="w-full h-full object-cover rounded-2xl"
+            onerror="if(!this.dataset.triedWebp){this.dataset.triedWebp='1';this.src='assets/cable-product.webp';}else if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='IMG-20261115-WA0007.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <!-- Fallback placeholder if image file isn't present in preview sandbox -->
+          <div class="hidden w-full h-full rounded-2xl bg-gradient-to-br from-zinc-900 to-black flex-col items-center justify-center text-center p-6 border border-[#d4af37]/20">
+            <div class="w-16 h-16 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 flex items-center justify-center mb-4 text-[#f3e5ab]">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-white text-base mb-1">Original Cable Photo</p>
+            <p class="font-mono-tech text-[11px] text-zinc-400">assets/IMG-20261115-WA0007.jpg</p>
+          </div>
+
+          <div class="absolute bottom-6 left-6 right-6 px-4 py-3 rounded-xl bg-black/80 backdrop-blur-md border border-[#d4af37]/25 flex items-center justify-between">
+            <div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[#d4af37]">Heavy-Duty Weave</p>
+              <p class="font-display font-semibold text-sm text-white">Gunmetal Alloy Housings</p>
+            </div>
+            <span class="font-mono-tech text-xs font-semibold text-[#f3e5ab] bg-[#d4af37]/15 px-2.5 py-1 rounded-lg border border-[#d4af37]/30 tabular-nums">Rs. 699</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CRITICAL 4-STAGE STICKY SCROLLYTELLING SEQUENCE (VIDEO SCRUB) -->
+  <section id="scroll-demo" class="relative w-full bg-[#000000] border-y border-[#d4af37]/15" style="height: 400vh;">
+    <div id="stage" class="sticky top-0 left-0 w-full h-screen stage-spotlight flex flex-col items-center justify-between pt-20 pb-6 px-4 overflow-hidden">
+
+      <!-- Stage Header -->
+      <div class="w-full max-w-4xl mx-auto text-center z-30">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#d4af37]/10 border border-[#d4af37]/30 text-[#f3e5ab] font-mono-tech text-[11px] font-medium uppercase tracking-[0.16em] mb-2 tabular-nums">
+          <span id="stage-step-label">Stage 01 of 04</span>
+        </div>
+        <h2 id="stage-heading" class="text-2xl sm:text-4xl font-display font-bold tracking-[-0.03em] leading-[1.1] text-white">
+          01 / Coiled &amp; Ready
+        </h2>
+        <p id="stage-subtext" class="text-xs sm:text-sm text-[#d4d4d8]/85 mt-2 max-w-xl mx-auto leading-relaxed">
+          Compact braided 3-in-1 cable resting upright under a warm studio spotlight.
+        </p>
+      </div>
+
+      <!-- Interactive Side Indicator Dots -->
+      <div class="hidden sm:flex fixed right-5 lg:right-8 top-1/2 -translate-y-1/2 z-40 flex-col gap-4 pointer-events-auto" id="side-dots">
+        <button data-jump="0.06" class="side-dot active flex items-center justify-end gap-2.5 group cursor-pointer">
+          <span class="dot-label font-mono-tech text-[10px] font-medium uppercase tracking-[0.15em] text-stone-400 opacity-60 group-hover:opacity-100 transition">01 / Coiled</span>
+          <span class="dot-circle w-2.5 h-2.5 rounded-full bg-stone-700 border border-stone-500"></span>
+        </button>
+        <button data-jump="0.35" class="side-dot flex items-center justify-end gap-2.5 group cursor-pointer">
+          <span class="dot-label font-mono-tech text-[10px] font-medium uppercase tracking-[0.15em] text-stone-400 opacity-60 group-hover:opacity-100 transition">02 / Unfolding</span>
+          <span class="dot-circle w-2.5 h-2.5 rounded-full bg-stone-700 border border-stone-500"></span>
+        </button>
+        <button data-jump="0.62" class="side-dot flex items-center justify-end gap-2.5 group cursor-pointer">
+          <span class="dot-label font-mono-tech text-[10px] font-medium uppercase tracking-[0.15em] text-stone-400 opacity-60 group-hover:opacity-100 transition">03 / Triple-Pin</span>
+          <span class="dot-circle w-2.5 h-2.5 rounded-full bg-stone-700 border border-stone-500"></span>
+        </button>
+        <button data-jump="0.93" class="side-dot flex items-center justify-end gap-2.5 group cursor-pointer">
+          <span class="dot-label font-mono-tech text-[10px] font-medium uppercase tracking-[0.15em] text-stone-400 opacity-60 group-hover:opacity-100 transition">04 / Fast Charge</span>
+          <span class="dot-circle w-2.5 h-2.5 rounded-full bg-stone-700 border border-stone-500"></span>
+        </button>
+      </div>
+
+      <!-- Central Seamless Video Scrub Stage -->
+      <div class="relative w-full max-w-5xl flex-1 flex items-center justify-center my-2">
+        <div class="scrub-video-wrapper w-full h-full max-h-[62vh] sm:max-h-[68vh] rounded-2xl flex items-center justify-center">
+          <video
+            id="scrubVideo"
+            muted
+            playsinline
+            preload="auto"
+            poster="assets/video-poster.jpg"
+          >
+            <source src="assets/cable-unfold.mp4" type="video/mp4" />
+            <source src="cable-unfold.mp4" type="video/mp4" />
+          </video>
+
+          <!-- Seamless #000000 radial vignette & top-left corner mask -->
+          <div class="video-vignette"></div>
+          <div class="video-corner-mask"></div>
+
+          <!-- Graceful fallback visual note if local cable-unfold.mp4 isn't found in sandbox -->
+          <div id="video-fallback-note" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-black/80 backdrop-blur-sm z-20">
+            <div class="w-12 h-12 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 flex items-center justify-center mb-3 text-[#f3e5ab]">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p class="font-display font-bold text-white text-base mb-1">Scroll-Scrub Video Ready</p>
+            <p class="text-xs text-stone-400 max-w-md leading-relaxed">
+              Place <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">cable-unfold.mp4</code> in your <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">assets/</code> folder (or beside <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">index.html</code>) to scrub the unfolding animation frame-by-frame.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Progress Bar -->
+      <div class="w-full max-w-md mx-auto z-30 flex items-center gap-3">
+        <span id="stage-pct" class="font-mono-tech text-[11px] font-semibold text-[#f3e5ab] w-10 text-right tabular-nums">0%</span>
+        <div class="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="stage-bar" class="h-full w-0 bg-gradient-to-r from-[#aa7c11] via-[#d4af37] to-[#f3e5ab] rounded-full transition-[width] duration-75"></div>
+        </div>
+        <span class="font-mono-tech text-[11px] font-medium text-stone-400 tabular-nums">100%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SPECS GRID -->
+  <section id="specs" class="py-20 px-4 sm:px-6 bg-black">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Built to Last</p>
+        <h2 class="text-3xl sm:text-4xl font-display font-bold tracking-[-0.03em] text-white">
+          Engineered for <span class="font-serif italic gold-text">Everyday Carry</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-6 rounded-2xl bg-zinc-950 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition">
+          <div class="font-mono-tech text-xs text-[#d4af37] mb-3">01 / CONNECTORS</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Triple-Pin Ready</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Includes Type-C, Micro-USB, and Lightning tips on a single reinforced split hub.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-zinc-950 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition">
+          <div class="font-mono-tech text-xs text-[#d4af37] mb-3">02 / ARMOR</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Nylon Braided</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Tangle-resistant woven jacket resists fraying, bending, and daily pocket wear.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-zinc-950 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition">
+          <div class="font-mono-tech text-xs text-[#d4af37] mb-3">03 / HOUSING</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Gunmetal Alloy</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Precision metallic sleeves with strain-relief collars keep every plug locked firm.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-zinc-950 border border-[#d4af37]/20 hover:border-[#d4af37]/50 transition">
+          <div class="font-mono-tech text-xs text-[#d4af37] mb-3">04 / REACH</div>
+          <h3 class="font-display font-bold text-lg text-white mb-2">1.2 Meter Span</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Ideal length for desk setups, bedside charging, cars, and powerbanks on the go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CASH ON DELIVERY (COD) WHATSAPP ORDER FORM -->
+  <section id="order" class="py-20 px-4 sm:px-6 bg-zinc-950/60 border-t border-[#d4af37]/15">
+    <div class="max-w-3xl mx-auto">
+      <div class="rounded-3xl bg-black border border-[#d4af37]/30 p-6 sm:p-10 gold-border-glow">
+        <div class="text-center mb-8">
+          <p class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#d4af37] mb-2">Cash on Delivery</p>
+          <h2 class="text-2xl sm:text-4xl font-display font-bold text-white tracking-[-0.03em]">
+            Complete Your <span class="font-serif italic gold-text">Order</span>
+          </h2>
+          <p class="text-sm text-zinc-400 mt-2">Pay only when the cable arrives at your doorstep. Instant WhatsApp confirmation.</p>
+        </div>
+
+        <form id="codForm" class="space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">Full Name</label>
+              <input
+                type="text"
+                id="custName"
+                required
+                placeholder="e.g. Ali Raza"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-[#d4af37] outline-none text-sm text-white placeholder-zinc-600 transition"
+              />
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">Phone (WhatsApp)</label>
+              <input
+                type="tel"
+                id="custPhone"
+                required
+                placeholder="03XX-XXXXXXX"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-[#d4af37] outline-none text-sm text-white placeholder-zinc-600 transition"
+              />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">City</label>
+              <input
+                type="text"
+                id="custCity"
+                required
+                placeholder="e.g. Lahore, Karachi, Okara"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-[#d4af37] outline-none text-sm text-white placeholder-zinc-600 transition"
+              />
+            </div>
+            <div>
+              <label class="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">Quantity</label>
+              <select
+                id="custQty"
+                class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-[#d4af37] outline-none text-sm text-white transition"
+              >
+                <option value="1">1 Cable — Rs. 699</option>
+                <option value="2">2 Cables — Rs. 1,398</option>
+                <option value="3">3 Cables — Rs. 2,097</option>
+                <option value="4">4 Cables — Rs. 2,796</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block font-mono-tech text-[10px] uppercase tracking-[0.16em] text-zinc-400 mb-1.5">Complete Delivery Address</label>
+            <textarea
+              id="custAddress"
+              rows="2"
+              required
+              placeholder="House #, Street, Area / Landmark"
+              class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/10 focus:border-[#d4af37] outline-none text-sm text-white placeholder-zinc-600 transition"
+            ></textarea>
+          </div>
+
+          <div class="flex items-center justify-between px-4 py-3.5 rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/30">
+            <span class="font-mono-tech text-xs uppercase tracking-[0.14em] text-[#f3e5ab]">Total (COD)</span>
+            <span id="orderTotal" class="font-mono-tech text-lg font-bold text-[#f3e5ab] tabular-nums">Rs. 699</span>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-4 rounded-xl bg-gradient-to-r from-[#aa7c11] via-[#d4af37] to-[#f3e5ab] text-black font-display font-extrabold text-sm sm:text-base tracking-tight hover:brightness-110 transition shadow-xl shadow-[#d4af37]/20 cursor-pointer"
+          >
+            Confirm Order on WhatsApp →
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="py-8 px-4 border-t border-white/10 bg-black text-center">
+    <p class="font-syne text-xs uppercase tracking-[0.25em] text-[#d4af37] mb-1">thesheikhsaab</p>
+    <p class="font-mono-tech text-[11px] text-zinc-500">© 2026 Smart Tech Essentials • Cash on Delivery Across Pakistan</p>
+  </footer>
+
+  <!-- Scrollytelling Video Scrub Engine & COD Logic -->
+  <script>
+    const UNIT_PRICE = 699;
+    const WHATSAPP_NUMBER = '923704678308';
+
+    const globalProgress = document.getElementById('global-progress');
+    const scrollSection = document.getElementById('scroll-demo');
+    const sideDots = document.querySelectorAll('.side-dot');
+
+    const stageStepLabel = document.getElementById('stage-step-label');
+    const stageHeading = document.getElementById('stage-heading');
+    const stageSubtext = document.getElementById('stage-subtext');
+    const stagePct = document.getElementById('stage-pct');
+    const stageBar = document.getElementById('stage-bar');
+
+    const scrubVideo = document.getElementById('scrubVideo');
+    const videoFallbackNote = document.getElementById('video-fallback-note');
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+
+    const stages = [
+      {
+        label: 'Stage 01 of 04',
+        title: '01 / Coiled & Ready',
+        desc: 'Compact braided 3-in-1 cable resting upright under a warm studio spotlight.'
+      },
+      {
+        label: 'Stage 02 of 04',
+        title: '02 / Unfolding in Motion',
+        desc: 'Cable smoothly uncoiling and lifting as you scroll downward.'
+      },
+      {
+        label: 'Stage 03 of 04',
+        title: '03 / Full Triple-Pin Split',
+        desc: 'USB-A input separating cleanly into Type-C, Micro-USB, and Lightning connectors.'
+      },
+      {
+        label: 'Stage 04 of 04',
+        title: '04 / Fast Charging Ready',
+        desc: 'Fully extended 1.2m reach built to power all three devices simultaneously.'
+      }
+    ];
+
+    let lastStage = -1;
+    let videoReady = false;
+    let targetTime = 0;
+    let currentTime = 0;
+
+    // Ensure video metadata is loaded before attempting to scrub currentTime
+    if (scrubVideo) {
+      scrubVideo.addEventListener('loadedmetadata', () => {
+        videoReady = Number.isFinite(scrubVideo.duration) && scrubVideo.duration > 0;
+        if (videoFallbackNote) videoFallbackNote.classList.add('hidden');
+        updateScrollTargets();
+      });
+
+      scrubVideo.addEventListener('error', () => {
+        if (videoFallbackNote) videoFallbackNote.classList.remove('hidden');
+      });
+
+      // Fallback check in case neither local source resolves in preview sandbox
+      const sources = scrubVideo.querySelectorAll('source');
+      let failedCount = 0;
+      sources.forEach((src) => {
+        src.addEventListener('error', () => {
+          failedCount += 1;
+          if (failedCount >= sources.length && !videoReady && videoFallbackNote) {
+            videoFallbackNote.classList.remove('hidden');
+          }
+        });
+      });
+    }
+
+    function updateScrollTargets() {
+      // Global scroll bar
+      const docMax = document.documentElement.scrollHeight - window.innerHeight;
+      const docP = clamp01(window.scrollY / Math.max(1, docMax));
+      if (globalProgress) {
+        globalProgress.style.width = `${(docP * 100).toFixed(1)}%`;
+      }
+
+      if (!scrollSection) return;
+
+      // Section progress p (0 -> 1)
+      const rect = scrollSection.getBoundingClientRect();
+      const totalScrollable = scrollSection.offsetHeight - window.innerHeight;
+      const p = clamp01(-rect.top / Math.max(1, totalScrollable));
+
+      const pctInt = Math.round(p * 100);
+      if (stagePct) stagePct.textContent = `${pctInt}%`;
+      if (stageBar) stageBar.style.width = `${pctInt}%`;
+
+      // Sync stage callouts & right-side progress dots
+      let idx = 0;
+      if (p >= 0.75) idx = 3;
+      else if (p >= 0.50) idx = 2;
+      else if (p >= 0.25) idx = 1;
+
+      if (idx !== lastStage) {
+        lastStage = idx;
+        if (stageStepLabel) stageStepLabel.textContent = stages[idx].label;
+        if (stageHeading) stageHeading.textContent = stages[idx].title;
+        if (stageSubtext) stageSubtext.textContent = stages[idx].desc;
+        sideDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
+      }
+
+      // Map scroll progress directly to video targetTime
+      if (videoReady && scrubVideo) {
+        targetTime = p * scrubVideo.duration;
+      }
+    }
+
+    // Smooth requestAnimationFrame lerp loop for silky forward/reverse video scrubbing
+    function scrubLoop() {
+      if (videoReady && scrubVideo) {
+        currentTime += (targetTime - currentTime) * 0.14;
+        if (Math.abs(scrubVideo.currentTime - currentTime) > 0.008) {
+          scrubVideo.currentTime = currentTime;
+        }
+      }
+      requestAnimationFrame(scrubLoop);
+    }
+
+    // Side dot jump click handlers
+    sideDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        if (!scrollSection) return;
+        const targetP = parseFloat(dot.dataset.jump || '0');
+        const top = scrollSection.offsetTop;
+        const scrollable = scrollSection.offsetHeight - window.innerHeight;
+        window.scrollTo({
+          top: top + targetP * scrollable,
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Live COD Order Totals & WhatsApp Redirect
+    const qtySelect = document.getElementById('custQty');
+    const orderTotal = document.getElementById('orderTotal');
+    const codForm = document.getElementById('codForm');
+
+    function updateTotals() {
+      if (!qtySelect || !orderTotal) return;
+      const qty = parseInt(qtySelect.value || '1', 10);
+      orderTotal.textContent = `Rs. ${(qty * UNIT_PRICE).toLocaleString('en-PK')}`;
+    }
+
+    if (qtySelect) qtySelect.addEventListener('change', updateTotals);
+
+    if (codForm) {
+      codForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('custName').value.trim();
+        const phone = document.getElementById('custPhone').value.trim();
+        const city = document.getElementById('custCity').value.trim();
+        const address = document.getElementById('custAddress').value.trim();
+        const qty = parseInt(qtySelect.value || '1', 10);
+        const total = (qty * UNIT_PRICE).toLocaleString('en-PK');
+
+        const msg = [
+          `*New COD Order — thesheikhsaab*`,
+          `Product: 3-In-1 Smart Braided Fast Charging Cable`,
+          `Qty: ${qty}`,
+          `Total (COD): Rs. ${total}`,
+          ``,
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `City: ${city}`,
+          `Address: ${address}`
+        ].join('\n');
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      });
+    }
+
+    window.addEventListener('scroll', updateScrollTargets, { passive: true });
+    window.addEventListener('resize', updateScrollTargets);
+
+    window.onload = function () {
+      updateScrollTargets();
+      requestAnimationFrame(scrubLoop);
+      if (typeof updateTotals === 'function') {
+        updateTotals();
+      }
+    };
+  </script>
 </body>
 </html>
