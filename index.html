@@ -51,16 +51,16 @@
       font-family: 'Inter', sans-serif;
       overflow-x: clip;
     }
-
-    .stage-spotlight {
-      background: #000000;
-    }
-
-    /* Seamless Video Scrubbing Blending */
+    /* Seamless Video Scrubbing Blending & GPU Compositing */
     .scrub-video-wrapper {
       position: relative;
       background-color: #000000;
       overflow: hidden;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      max-width: 960px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     #scrubVideo {
@@ -70,8 +70,8 @@
       mix-blend-mode: screen;
       background-color: #000000;
       display: block;
-      transform: translateZ(0);
       will-change: transform;
+      transform: translate3d(0, 0, 0);
     }
 
     .video-vignette {
@@ -131,7 +131,7 @@
             src="assets/595742031_122103044811143008_6581677878604292193_n.jpg"
             alt="thesheikhsaab logo"
             class="w-full h-full object-cover"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            onerror="if(!this.dataset.triedPng){this.dataset.triedPng='1';this.src='assets/logo.png';}else if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='assets/logo.jpg';}else if(!this.dataset.triedRoot){this.dataset.triedRoot='1';this.src='595742031_122103044811143008_6581677878604292193_n.jpg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
           />
           <span class="hidden w-full h-full items-center justify-center font-syne font-bold text-xs text-[#d4af37]">TS</span>
         </div>
@@ -281,14 +281,19 @@
 
       <!-- Central Seamless Video Scrub Stage -->
       <div class="relative w-full max-w-5xl flex-1 flex items-center justify-center my-2">
-        <div class="scrub-video-wrapper w-full h-full max-h-[62vh] sm:max-h-[68vh] rounded-2xl flex items-center justify-center">
+        <div class="scrub-video-wrapper max-h-[62vh] sm:max-h-[68vh] rounded-2xl flex items-center justify-center">
           <video
             id="scrubVideo"
             muted
             playsinline
             preload="auto"
+            tabindex="-1"
             poster="assets/video-poster.jpg"
           >
+            <!-- Fast-seeking, all-intra MP4 sources -->
+            <source src="assets/scrub-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+            <source src="assets/scrub-desktop.mp4" type="video/mp4" />
+            <!-- Existing fallback sources -->
             <source src="assets/cable-unfold.mp4" type="video/mp4" />
             <source src="cable-unfold.mp4" type="video/mp4" />
           </video>
@@ -297,8 +302,8 @@
           <div class="video-vignette"></div>
           <div class="video-corner-mask"></div>
 
-          <!-- Graceful fallback visual note if local cable-unfold.mp4 isn't found in sandbox -->
-          <div id="video-fallback-note" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-black/80 backdrop-blur-sm z-20">
+          <!-- Graceful fallback visual note if local video isn't found in sandbox -->
+          <div id="video-fallback-note" class="hidden absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-black/90 z-20">
             <div class="w-12 h-12 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/10 flex items-center justify-center mb-3 text-[#f3e5ab]">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -306,7 +311,7 @@
             </div>
             <p class="font-display font-bold text-white text-base mb-1">Scroll-Scrub Video Ready</p>
             <p class="text-xs text-stone-400 max-w-md leading-relaxed">
-              Place <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">cable-unfold.mp4</code> in your <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">assets/</code> folder (or beside <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">index.html</code>) to scrub the unfolding animation frame-by-frame.
+              Place <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">scrub-desktop.mp4</code> or <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">cable-unfold.mp4</code> in your <code class="font-mono-tech text-[#f3e5ab] bg-white/5 px-1.5 py-0.5 rounded">assets/</code> folder to scrub the unfolding animation frame-by-frame.
             </p>
           </div>
         </div>
@@ -500,8 +505,8 @@
 
     let lastStage = -1;
     let videoReady = false;
-    let targetTime = 0;
-    let currentTime = 0;
+    let targetProgress = 0;
+    let currentProgress = 0;
 
     // Ensure video metadata is loaded before attempting to scrub currentTime
     if (scrubVideo) {
@@ -511,11 +516,16 @@
         updateScrollTargets();
       });
 
+      scrubVideo.addEventListener('loadeddata', () => {
+        videoReady = Number.isFinite(scrubVideo.duration) && scrubVideo.duration > 0;
+        if (videoFallbackNote) videoFallbackNote.classList.add('hidden');
+      });
+
       scrubVideo.addEventListener('error', () => {
         if (videoFallbackNote) videoFallbackNote.classList.remove('hidden');
       });
 
-      // Fallback check in case neither local source resolves in preview sandbox
+      // Fallback check in case no source resolves in preview sandbox
       const sources = scrubVideo.querySelectorAll('source');
       let failedCount = 0;
       sources.forEach((src) => {
@@ -543,6 +553,9 @@
       const totalScrollable = scrollSection.offsetHeight - window.innerHeight;
       const p = clamp01(-rect.top / Math.max(1, totalScrollable));
 
+      // Store clamped targetProgress for the rAF lerp loop
+      targetProgress = p;
+
       const pctInt = Math.round(p * 100);
       if (stagePct) stagePct.textContent = `${pctInt}%`;
       if (stageBar) stageBar.style.width = `${pctInt}%`;
@@ -560,21 +573,26 @@
         if (stageSubtext) stageSubtext.textContent = stages[idx].desc;
         sideDots.forEach((dot, i) => dot.classList.toggle('active', i === idx));
       }
-
-      // Map scroll progress directly to video targetTime
-      if (videoReady && scrubVideo) {
-        targetTime = p * scrubVideo.duration;
-      }
     }
 
-    // Smooth requestAnimationFrame lerp loop for silky forward/reverse video scrubbing
+    // Decoupled single requestAnimationFrame loop: lerp progress + guarded video seeking
     function scrubLoop() {
-      if (videoReady && scrubVideo && !scrubVideo.seeking) {
-        currentTime += (targetTime - currentTime) * 0.22;
-        if (Math.abs(scrubVideo.currentTime - currentTime) > 0.025) {
-          scrubVideo.currentTime = currentTime;
+      currentProgress += (targetProgress - currentProgress) * 0.12;
+
+      if (
+        scrubVideo &&
+        videoReady &&
+        scrubVideo.readyState >= 2 &&
+        !scrubVideo.seeking &&
+        Number.isFinite(scrubVideo.duration) &&
+        scrubVideo.duration > 0
+      ) {
+        const targetTime = currentProgress * scrubVideo.duration;
+        if (Math.abs(targetTime - scrubVideo.currentTime) > 0.015) {
+          scrubVideo.currentTime = targetTime;
         }
       }
+
       requestAnimationFrame(scrubLoop);
     }
 
@@ -635,6 +653,9 @@
     window.addEventListener('resize', updateScrollTargets);
 
     window.onload = function () {
+      if (scrubVideo) {
+        scrubVideo.load();
+      }
       updateScrollTargets();
       requestAnimationFrame(scrubLoop);
       if (typeof updateTotals === 'function') {
